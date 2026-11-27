@@ -1,3 +1,5 @@
+name: Deploy wiki
+
 on:
   workflow_dispatch:
   push:
