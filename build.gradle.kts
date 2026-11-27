@@ -5,7 +5,7 @@ plugins {
     id("net.neoforged.moddev") version "2.0.141"
     id("me.modmuss50.mod-publish-plugin") version "2.1.1"
     id("wtf.gofancy.git-changelog") version "1.1.+"
-    id("org.moddedmc.wiki.toolkit") version "0.5.+"
+    id("org.moddedmc.wiki.toolkit") version "0.6.+"
 }
 
 group = "dev.su5ed.mffs"
@@ -36,11 +36,6 @@ neoForge {
         create("client") {
             client()
             systemProperty("neoforge.enabledGameTestNamespaces", modId)
-        }
-        
-        create("exportClient") {
-            client()
-            systemProperty("wiki_exporter.enabled", "true")
         }
 
         create("server") {
@@ -114,7 +109,6 @@ dependencies {
 
     implementation("maven.modrinth:jade:$versionJade")
     runtimeOnly("maven.modrinth:nU0bVIaL:2CsnFLom") // Patchouli
-    runtimeOnly("org.sinytra:wiki-exporter-neoforge:2.5.0+26.1.2")
 }
 
 tasks {

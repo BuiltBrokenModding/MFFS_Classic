@@ -1,17 +1,23 @@
 {
-  "mffs:interdiction_matrix": {
+  "mffs:anti_friendly_module": {
     "stack_size": 64,
-    "required_tool": "minecraft:iron_pickaxe",
-    "blast_resistance": 3.0,
-    "hardness": 3.0,
-    "flammable": false
+    "rarity": "common"
   },
-  "mffs:coercion_deriver": {
+  "mffs:anti_hostile_module": {
     "stack_size": 64,
-    "required_tool": "minecraft:iron_pickaxe",
-    "blast_resistance": 3.0,
-    "hardness": 3.0,
-    "flammable": false
+    "rarity": "common"
+  },
+  "mffs:anti_personnel_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:anti_spawn_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:battery": {
+    "stack_size": 1,
+    "rarity": "common"
   },
   "mffs:biometric_identifier": {
     "stack_size": 64,
@@ -20,12 +26,64 @@
     "hardness": 3.0,
     "flammable": false
   },
-  "mffs:projector": {
+  "mffs:blank_card": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:block_access_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:block_alter_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:camouflage_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:capacity_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:coercion_deriver": {
     "stack_size": 64,
     "required_tool": "minecraft:iron_pickaxe",
     "blast_resistance": 3.0,
     "hardness": 3.0,
     "flammable": false
+  },
+  "mffs:collection_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:confiscation_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:cube_mode": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:custom_mode": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:cylinder_mode": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:disintegration_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:dome_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:focus_matrix": {
+    "stack_size": 64,
+    "rarity": "common"
   },
   "mffs:fortron_capacitor": {
     "stack_size": 64,
@@ -33,5 +91,111 @@
     "blast_resistance": 3.0,
     "hardness": 3.0,
     "flammable": false
+  },
+  "mffs:frequency_card": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:fusion_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:glow_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:id_card": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:infinite_power_card": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:interdiction_matrix": {
+    "stack_size": 64,
+    "required_tool": "minecraft:iron_pickaxe",
+    "blast_resistance": 3.0,
+    "hardness": 3.0,
+    "flammable": false
+  },
+  "mffs:inverter_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:projector": {
+    "stack_size": 64,
+    "required_tool": "minecraft:iron_pickaxe",
+    "blast_resistance": 3.0,
+    "hardness": 3.0,
+    "flammable": false
+  },
+  "mffs:pyramid_mode": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:redstone_torch_off": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:reinforcement_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:remote_controller": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:rotation_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:scale_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:shock_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:silence_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:speed_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:sphere_mode": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:sponge_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:stabilization_module": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:steel_compound": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:steel_ingot": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:translation_module": {
+    "stack_size": 64,
+    "rarity": "common"
+  },
+  "mffs:tube_mode": {
+    "stack_size": 1,
+    "rarity": "common"
+  },
+  "mffs:warn_module": {
+    "stack_size": 64,
+    "rarity": "common"
   }
 }
