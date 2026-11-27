@@ -1,0 +1,15 @@
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['docs/**']
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: sinytra/wiki-deploy-action@v1
+        with:
+          project: mffs
