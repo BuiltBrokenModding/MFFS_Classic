@@ -41,8 +41,8 @@ public class CoercionDeriverScreen extends FortronScreen<CoercionDeriverMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
         Matrix3x2fStack poseStack = guiGraphics.pose();
         poseStack.pushMatrix();

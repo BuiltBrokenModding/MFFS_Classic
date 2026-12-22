@@ -9,7 +9,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ public class MFFSJeiPlugin implements IModPlugin {
         // Hide Fortron from JEI as it's not a crafting fluid
         runtime.getIngredientManager().removeIngredientsAtRuntime(
             NeoForgeTypes.FLUID_STACK,
-            List.of(new FluidStack(ModFluids.FORTRON_FLUID.get(), FluidType.BUCKET_VOLUME))
+            List.of(new FluidStack(ModFluids.FORTRON_FLUID.get(), FluidInstance.BUCKET_VOLUME))
         );
     }
 

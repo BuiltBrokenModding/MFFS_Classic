@@ -24,7 +24,7 @@ public class SlotInventory extends Slot implements TooltipSlot {
     }
 
     public SlotInventory(InventorySlot inventorySlot, int x, int y, @Nullable Component tooltip) {
-        super(EMPTY_INVENTORY, -1, x, y);
+        super(EMPTY_INVENTORY, -1, x, y, Section.CONTAINER);
 
         this.inventorySlot = inventorySlot;
         this.tooltip = tooltip;

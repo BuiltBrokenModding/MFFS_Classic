@@ -15,7 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import one.util.streamex.IntStreamEx;
 import one.util.streamex.StreamEx;
@@ -201,7 +201,7 @@ public abstract class ModularBlockEntity extends FortronBlockEntity implements M
     }
 
     private void updateFortronTankCapacity() {
-        int capacity = (getModuleCount(ModModules.CAPACITY) * this.capacityBoost + getBaseFortronTankCapacity()) * FluidType.BUCKET_VOLUME;
+        int capacity = (getModuleCount(ModModules.CAPACITY) * this.capacityBoost + getBaseFortronTankCapacity()) * FluidInstance.BUCKET_VOLUME;
         this.fortronStorage.setCapacity(capacity);
     }
 

@@ -136,7 +136,7 @@
   
   "sounds.mffs.field": "Som de Campo",
   
-  "fluid_type.mffs.fortron": "Fortron",
+  "fluid.mffs.fortron_fluid": "Fortron",
 
   "mffs.projector_menu.mode": "Modo",
   "mffs.projector_menu.down": "Baixo",

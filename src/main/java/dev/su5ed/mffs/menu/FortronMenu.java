@@ -133,14 +133,15 @@ public abstract class FortronMenu<T extends FortronBlockEntity & Activatable> ex
     }
 
     protected void layoutPlayerInventorySlots(int x, int y) {
-        TriFunction<Integer, Integer, Integer, Slot> factory = (index, slotX, slotY) -> new Slot(this.playerInventory, index, slotX, slotY);
+        TriFunction<Integer, Integer, Integer, Slot> inventoryFactory = (index, slotX, slotY) -> new Slot(this.playerInventory, index, slotX, slotY, Slot.Section.INVENTORY);
+        TriFunction<Integer, Integer, Integer, Slot> hotbarFactory = (index, slotX, slotY) -> new Slot(this.playerInventory, index, slotX, slotY, Slot.Section.HOTBAR);
 
         // Player inventory
-        this.playerInventorySlots.addAll(addSlotBox(9, x, y, 9, 18, 3, 18, factory));
+        this.playerInventorySlots.addAll(addSlotBox(9, x, y, 9, 18, 3, 18, inventoryFactory));
 
         // Hotbar
         y += 58;
-        this.hotBarSlots.addAll(addSlotRange(0, x, y, 9, 18, factory));
+        this.hotBarSlots.addAll(addSlotRange(0, x, y, 9, 18, hotbarFactory));
     }
 
     protected void addInventorySlotBox(int x, int y, int horAmount, int verAmount, List<InventorySlot> slots) {

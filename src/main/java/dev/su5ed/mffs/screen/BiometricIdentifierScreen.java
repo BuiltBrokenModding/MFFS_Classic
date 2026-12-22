@@ -48,17 +48,17 @@ public class BiometricIdentifierScreen extends FortronScreen<BiometricIdentifier
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         
         if (!this.menu.blockEntity.rightsSlot.isEmpty()) {
-            this.permissionButtons.forEach(button -> button.extractRenderState(guiGraphics, mouseX, mouseY, partialTick));
+            this.permissionButtons.forEach(button -> button.extractRenderState(guiGraphics));
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
         drawWithTooltip(guiGraphics, 28, 50, GuiColors.DARK_GREY, "rights");
         drawWithTooltip(guiGraphics, 28, 70, GuiColors.DARK_GREY, "copy");

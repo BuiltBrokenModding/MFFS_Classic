@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public class ItemTagsGen extends ItemTagsProvider {
 
     public ItemTagsGen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, MFFSMod.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

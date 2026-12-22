@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -20,10 +21,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 import java.util.HashMap;
 import java.util.List;
@@ -35,6 +38,28 @@ import static dev.su5ed.mffs.MFFSMod.location;
 @EventBusSubscriber(modid = MFFSMod.MODID, value = Dist.CLIENT)
 public final class ModClientSetup {
     private static final Map<Item, LazyRendererFactory> LAZY_RENDERERS = new HashMap<>();
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(MFFSMod.MODID);
+    private static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister.createBlockEntityRenderers(MFFSMod.MODID);
+    private static final DependentDeferredRegister.ParticleProviders PARTICLE_PROVIDERS = DependentDeferredRegister.createParticleProviders(MFFSMod.MODID);
+
+    public static void init(IEventBus bus) {
+        MENU_SCREENS.registerScreen(ModMenus.COERCION_DERIVER_MENU, CoercionDeriverScreen::new);
+        MENU_SCREENS.registerScreen(ModMenus.FORTRON_CAPACITOR_MENU, FortronCapacitorScreen::new);
+        MENU_SCREENS.registerScreen(ModMenus.PROJECTOR_MENU, ProjectorScreen::new);
+        MENU_SCREENS.registerScreen(ModMenus.BIOMETRIC_IDENTIFIER_MENU, BiometricIdentifierScreen::new);
+        MENU_SCREENS.registerScreen(ModMenus.INTERDICTION_MATRIX_MENU, InterdictionMatrixScreen::new);
+        MENU_SCREENS.register(bus);
+
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModObjects.PROJECTOR_BLOCK_ENTITY, ProjectorRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModObjects.COERCION_DERIVER_BLOCK_ENTITY, CoercionDeriverRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModObjects.BIOMETRIC_IDENTIFIER_BLOCK_ENTITY, BiometricIdentifierRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModObjects.FORCE_FIELD_BLOCK_ENTITY, ForceFieldBlockEntityRenderer::new);
+        BLOCK_ENTITY_RENDERERS.register(bus);
+
+        PARTICLE_PROVIDERS.registerProvider(ModObjects.BEAM_PARTICLE, BeamParticleProvider::new);
+        PARTICLE_PROVIDERS.registerProvider(ModObjects.MOVING_HOLOGRAM_PARTICLE, MovingHologramParticleProvider::new);
+        PARTICLE_PROVIDERS.register(bus);
+    }
 
     public static void renderLazy(Item item, BlockEntity be, Function<ModelLayerLocation, ModelPart> modelFactory) {
         LazyRendererFactory factory = LAZY_RENDERERS.get(item);
@@ -65,30 +90,7 @@ public final class ModClientSetup {
             null,
             null
         );
-        event.register(fortronModel, ModFluids.FORTRON_FLUID.get(), ModFluids.FLOWING_FORTRON.get());
-    }
-
-    @SubscribeEvent
-    public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenus.COERCION_DERIVER_MENU.get(), CoercionDeriverScreen::new);
-        event.register(ModMenus.FORTRON_CAPACITOR_MENU.get(), FortronCapacitorScreen::new);
-        event.register(ModMenus.PROJECTOR_MENU.get(), ProjectorScreen::new);
-        event.register(ModMenus.BIOMETRIC_IDENTIFIER_MENU.get(), BiometricIdentifierScreen::new);
-        event.register(ModMenus.INTERDICTION_MATRIX_MENU.get(), InterdictionMatrixScreen::new);
-    }
-
-    @SubscribeEvent
-    public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModObjects.PROJECTOR_BLOCK_ENTITY.get(), ProjectorRenderer::new);
-        event.registerBlockEntityRenderer(ModObjects.COERCION_DERIVER_BLOCK_ENTITY.get(), CoercionDeriverRenderer::new);
-        event.registerBlockEntityRenderer(ModObjects.BIOMETRIC_IDENTIFIER_BLOCK_ENTITY.get(), BiometricIdentifierRenderer::new);
-        event.registerBlockEntityRenderer(ModObjects.FORCE_FIELD_BLOCK_ENTITY.get(), ForceFieldBlockEntityRenderer::new);
-    }
-
-    @SubscribeEvent
-    public static void registerParticleFactory(RegisterParticleProvidersEvent event) {
-        event.registerSpecial(ModObjects.BEAM_PARTICLE.get(), new BeamParticleProvider());
-        event.registerSpecial(ModObjects.MOVING_HOLOGRAM_PARTICLE.get(), new MovingHologramParticleProvider());
+        event.register(ModFluids.FORTRON_FLUID, fortronModel);
     }
 
     @SubscribeEvent
@@ -107,13 +109,13 @@ public final class ModClientSetup {
 
     @SubscribeEvent
     public static void registerRenderPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(ModRenderPipeline.HOLO_TRIANGLE);
-        event.registerPipeline(ModRenderPipeline.HOLO_TEXTURED_TRIANGLE);
-        event.registerPipeline(ModRenderPipeline.HOLO_QUAD);
-        event.registerPipeline(ModRenderPipeline.BLOCK_FILL);
-        event.registerPipeline(ModRenderPipeline.BLOCK_OUTLINE);
-        event.registerPipeline(ModRenderPipeline.HOLO_ENTITY);
-        event.registerPipeline(ModRenderPipeline.BEAM_PARTICLE);
+        event.registerStaticPipeline(ModRenderPipeline.HOLO_TRIANGLE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ModRenderPipeline.HOLO_TEXTURED_TRIANGLE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ModRenderPipeline.HOLO_QUAD, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ModRenderPipeline.BLOCK_FILL, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ModRenderPipeline.BLOCK_OUTLINE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ModRenderPipeline.HOLO_ENTITY, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ModRenderPipeline.BEAM_PARTICLE, RenderPassLayouts.COLOR_DEPTH);
     }
 
     @SubscribeEvent

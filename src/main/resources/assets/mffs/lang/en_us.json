@@ -139,7 +139,7 @@
   
   "sounds.mffs.field": "Field Sound",
   
-  "fluid_type.mffs.fortron": "Fortron",
+  "fluid.mffs.fortron_fluid": "Fortron",
 
   "mffs.projector_menu.mode": "Mode",
   "mffs.projector_menu.down": "Down",

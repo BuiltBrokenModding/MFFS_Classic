@@ -86,7 +86,7 @@ public class DisintegrationModule extends BaseModule {
     private static void collectBlock(Projector projector, Level level, BlockPos pos, Block block) {
         BlockState state = level.getBlockState(pos);
         if (level instanceof ServerLevel serverLevel && state.is(block)) {
-            Block.getDrops(state, serverLevel, pos, level.getBlockEntity(pos)).forEach(projector::mergeIntoInventory);
+            Block.getDrops(state, serverLevel, pos, level.getBlockEntity(pos), null, ItemStack.EMPTY).forEach(projector::mergeIntoInventory);
             level.removeBlock(pos, false);
         }
     }

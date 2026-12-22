@@ -14,10 +14,10 @@ public final class ModDataGen {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(ModelsGen::new);
-        event.createProvider(BlockTagsGen::new);
-        event.createProvider(ItemTagsGen::new);
-        event.createProvider(DamageTypeTagsGen::new);
+        event.addProvider(ModelsGen::new);
+        event.addProvider((output, registries) -> new BlockTagsGen(output, registries));
+        event.addProvider((output, registries) -> new ItemTagsGen(output, registries));
+        event.addProvider((output, registries) -> new DamageTypeTagsGen(output, registries));
     }
 
     @SubscribeEvent

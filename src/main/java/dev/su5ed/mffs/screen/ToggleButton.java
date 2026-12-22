@@ -21,7 +21,7 @@ public class ToggleButton extends BaseButton {
     }
 
     @Override
-    public void extractForeground(GuiGraphicsExtractor guiGraphics, Minecraft minecraft, int mouseX, int mouseY, float partialTick) {
+    public void extractForeground(GuiGraphicsExtractor guiGraphics, Minecraft minecraft) {
         guiGraphics.item(this.enabled.getAsBoolean() ? this.itemOn : this.itemOff, getX() + 2, getY() - 1, 0);
     }
 }

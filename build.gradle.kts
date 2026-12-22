@@ -65,7 +65,7 @@ neoForge {
 
 wiki {
     exporter {
-        version.set("2.7.0+26.3")
+        version.set("2.7.0+26.4.1")
     }
     docs {
         register("mffs") {
@@ -104,10 +104,10 @@ dependencies {
     implementation(jarJar(group = "one.util", name = "streamex", version = versionStreamex))
 
     // compile against the JEI API but do not include it at runtime     
-    compileOnly("mezz.jei:jei-26.3-common-api:$versionJei")
-    compileOnly("mezz.jei:jei-26.3-neoforge-api:$versionJei")
+    compileOnly("mezz.jei:jei-26.4.1-common-api:$versionJei")
+    compileOnly("mezz.jei:jei-26.4.1-neoforge-api:$versionJei")
     // at runtime, use the full JEI jar for NeoForge
-    runtimeOnly("mezz.jei:jei-26.3-neoforge:$versionJei")
+    runtimeOnly("mezz.jei:jei-26.4.1-neoforge:$versionJei")
 
     implementation("maven.modrinth:jade:$versionJade")
 }

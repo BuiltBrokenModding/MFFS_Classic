@@ -1,6 +1,5 @@
 package dev.su5ed.mffs.datagen;
 
-import dev.su5ed.mffs.MFFSMod;
 import dev.su5ed.mffs.setup.ModObjects;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -13,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 public class DamageTypeTagsGen extends DamageTypeTagsProvider {
     
     public DamageTypeTagsGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MFFSMod.MODID);
+        super(output, registries);
     }
 
     @Override

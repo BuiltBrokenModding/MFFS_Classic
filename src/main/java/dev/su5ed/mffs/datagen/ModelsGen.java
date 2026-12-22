@@ -1,6 +1,5 @@
 package dev.su5ed.mffs.datagen;
 
-import dev.su5ed.mffs.MFFSMod;
 import dev.su5ed.mffs.block.ProjectorBlock;
 import dev.su5ed.mffs.setup.ModBlocks;
 import dev.su5ed.mffs.setup.ModItems;
@@ -24,7 +23,7 @@ import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant
 public class ModelsGen extends ModelProvider {
 
     public ModelsGen(PackOutput output) {
-        super(output, MFFSMod.MODID);
+        super(output);
     }
 
     @Override

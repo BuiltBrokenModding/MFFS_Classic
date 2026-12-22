@@ -136,7 +136,7 @@
 
   "sounds.mffs.field": "Звук поля",
 
-  "fluid_type.mffs.fortron": "Фортрон",
+  "fluid.mffs.fortron_fluid": "Фортрон",
 
   "mffs.projector_menu.mode": "Режим",
   "mffs.projector_menu.down": "Вниз",

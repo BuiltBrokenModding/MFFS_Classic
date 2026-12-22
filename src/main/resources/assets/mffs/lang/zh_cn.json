@@ -136,7 +136,7 @@
     
     "sounds.mffs.field": "投影仪嗡嗡作响",
     
-    "fluid_type.mffs.fortron": "Fortron",
+    "fluid.mffs.fortron_fluid": "Fortron",
   
     "mffs.projector_menu.mode": "模式",
     "mffs.projector_menu.down": "下",

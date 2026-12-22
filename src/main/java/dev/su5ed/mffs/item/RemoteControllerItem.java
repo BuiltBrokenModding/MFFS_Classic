@@ -12,7 +12,9 @@ import dev.su5ed.mffs.util.FrequencyGrid;
 import dev.su5ed.mffs.util.ModUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -25,7 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 
@@ -67,10 +69,10 @@ public class RemoteControllerItem extends BaseItem implements CoordLink {
                 BlockEntity be = level.getBlockEntity(pos);
 
                 if (be instanceof MenuProvider menuProvider && (Fortron.hasPermission(level, pos, FieldPermission.USE_BLOCKS, player) || Fortron.hasPermission(level, pos, FieldPermission.REMOTE_CONTROL, player))) {
-                    double requiredEnergy = ModUtil.distance(player.blockPosition(), pos) * (FluidType.BUCKET_VOLUME / 100.0);
+                    double requiredEnergy = ModUtil.distance(player.blockPosition(), pos) * (FluidInstance.BUCKET_VOLUME / 100.0);
                     int frequency = Objects.requireNonNull(level.getCapability(ModCapabilities.FORTRON, be.getBlockPos(), be.getBlockState(), be, null)).getFrequency();
                     if (drawEnergy(level, player.blockPosition(), player.position().add(0, player.getEyeHeight() - 0.2, 0), frequency, (int) requiredEnergy)) {
-                        player.openMenu(new RemoteMenuProvider(menuProvider), pos);
+                        player.openMenu(new RemoteMenuProvider(menuProvider));
                         return InteractionResult.SUCCESS;
                     }
 
@@ -158,6 +160,11 @@ public class RemoteControllerItem extends BaseItem implements CoordLink {
                 fortronMenu.setRemoteAccess(true);
             }
             return menu;
+        }
+
+        @Override
+        public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+            this.wrapped.writeClientSideData(player, menu, buffer);
         }
     }
 }

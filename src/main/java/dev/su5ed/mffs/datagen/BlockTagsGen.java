@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 public class BlockTagsGen extends BlockTagsProvider {
 
     public BlockTagsGen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, MFFSMod.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

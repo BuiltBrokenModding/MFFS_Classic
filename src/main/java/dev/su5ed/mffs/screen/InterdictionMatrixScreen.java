@@ -40,8 +40,8 @@ public class InterdictionMatrixScreen extends FortronScreen<InterdictionMatrixMe
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
         guiGraphics.text(this.font, ModUtil.translate("screen", "warn_range", this.menu.blockEntity.getWarningRange()), 35, 19, GuiColors.DARK_GREY, false);
         guiGraphics.text(this.font, ModUtil.translate("screen", "action_range", this.menu.blockEntity.getActionRange()), 100, 19, GuiColors.DARK_GREY, false);

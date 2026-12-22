@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -42,17 +42,17 @@ public class IconToggleButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int i1, float v) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         int color;
         if (this.value.getAsBoolean()) {
             color = ARGB.colorFromFloat(this.alpha, 0.6F, 0.6F, 0.6F);
-        } else if (isHoveredOrFocused()) {
+        } else if (isHighlighted()) {
             color = ARGB.colorFromFloat(this.alpha, 0.85F, 0.85F, 0.85F);
         } else {
             color = ARGB.colorFromFloat(this.alpha, 1.0F, 1.0F, 1.0F);
         }
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.image, getX(), getY(), this.imageU, this.imageV, this.width, this.height, 256, 256, color);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.image, getX() + this.width / 2, getY(), 200 - this.width / 2, this.imageV, this.width / 2, this.height, 256, 256, color);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.image, getX(), getY(), this.imageU, this.imageV, this.width, this.height, 256, 256, color);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.image, getX() + this.width / 2, getY(), 200 - this.width / 2, this.imageV, this.width / 2, this.height, 256, 256, color);
     }
 
     @Override

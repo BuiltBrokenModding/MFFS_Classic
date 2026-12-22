@@ -5,10 +5,11 @@ import dev.su5ed.mffs.util.TooltipSlot;
 import dev.su5ed.mffs.util.inventory.ColoredSlot;
 import dev.su5ed.mffs.util.inventory.SlotActive;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -38,39 +39,48 @@ public abstract class BaseScreen<T extends AbstractContainerMenu> extends Abstra
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-
-        extractContents(guiGraphics, mouseX, mouseY, partialTick);
-        extractCarriedItem(guiGraphics, mouseX, mouseY);
-
-        extractForeground(guiGraphics, mouseX, mouseY, partialTick);
-        extractTooltip(guiGraphics, mouseX, mouseY);
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : this.menu.slots) {
+            widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+                @Override
+                public boolean isActive() {
+                    return super.isActive() && (!(slot instanceof SlotActive slotActive) || !slotActive.isDisabled());
+                }
+            });
+        }
+        setSlotWidgets(widgets);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.background, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        this.extractTooltip(graphics);
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractTooltip(guiGraphics, mouseX, mouseY);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.background, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+    }
 
-        if (this.menu.getCarried().isEmpty() && this.hoveredSlot instanceof TooltipSlot tooltipSlot && !this.hoveredSlot.hasItem()) {
+    protected void extractTooltip(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        Slot hoveredSlot = this.getRawHoveredSlot();
+        if (this.menu.getCarried().isEmpty() && hoveredSlot instanceof TooltipSlot tooltipSlot && !hoveredSlot.hasItem()) {
             List<ClientTooltipComponent> clientTooltips = tooltipSlot.getTooltips().stream()
                 .map(t -> ClientTooltipComponent.create(t.getVisualOrderText()))
                 .toList();
             if (!clientTooltips.isEmpty()) {
-                guiGraphics.tooltip(this.font, clientTooltips, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+                guiGraphics.tooltip(this.font, clientTooltips, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
             }
         } else if (!this.tooltips.isEmpty()) {
             StreamEx.of(this.tooltips)
                 .filter(coord -> isHovering(coord.x, coord.y, coord.width, coord.height, mouseX, mouseY))
                 .forEach(coord -> {
                     ClientTooltipComponent tooltip = ClientTooltipComponent.create(coord.tooltip.getVisualOrderText());
-                    guiGraphics.tooltip(this.font, List.of(tooltip), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+                    guiGraphics.tooltip(this.font, List.of(tooltip), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
                 });
         }
 
@@ -78,25 +88,21 @@ public abstract class BaseScreen<T extends AbstractContainerMenu> extends Abstra
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, GuiColors.DARK_GREY, false);
     }
 
-    public void extractForeground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-    }
-
     @Override
-    protected void extractSlot(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY) {
-        super.extractSlot(guiGraphics, slot, mouseX, mouseY);
+    protected void extractSlots(GuiGraphicsExtractor graphics) {
+        super.extractSlots(graphics);
 
-        if (slot instanceof ColoredSlot colored && colored.shouldTint()) {
-            guiGraphics.fill(RenderPipelines.GUI, slot.x - 1, slot.y - 1, slot.x + 17, slot.y + 17, colored.getTintColor());
+        for (Slot slot : this.menu.slots) {
+            if (slot.isActive() && slot instanceof ColoredSlot colored && colored.shouldTint()) {
+                int x = this.leftPos + slot.x;
+                int y = this.topPos + slot.y;
+                graphics.fill(x - 1, y - 1, x + 17, y + 17, colored.getTintColor());
+            }
         }
-    }
-
-    @Override
-    protected boolean isHovering(Slot slot, double mouseX, double mouseY) {
-        return (!(slot instanceof SlotActive slotActive) || !slotActive.isDisabled()) && super.isHovering(slot, mouseX, mouseY);
     }
 
     protected void drawWithTooltip(GuiGraphicsExtractor guiGraphics, float x, float y, int color, String name, Object... args) {

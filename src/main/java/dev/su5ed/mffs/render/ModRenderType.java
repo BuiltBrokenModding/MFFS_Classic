@@ -17,7 +17,7 @@ public abstract class ModRenderType {
      */
     public static final Function<Identifier, RenderType> HOLO_ENTITY = Util.memoize(location -> RenderType.create(
             MFFSMod.location("holo_entity").toString(),
-            RenderSetup.builder(ModRenderPipeline.HOLO_ENTITY)
+            RenderSetup.nonOitBuilder(ModRenderPipeline.HOLO_ENTITY)
                 .withTexture("Sampler0", location)
                 .affectsCrumbling()
                 .sortOnUpload()
@@ -27,7 +27,7 @@ public abstract class ModRenderType {
 
     public static final RenderType HOLO_TRIANGLE = RenderType.create(
         MFFSMod.location("holo_triangle").toString(),
-        RenderSetup.builder(ModRenderPipeline.HOLO_TRIANGLE)
+        RenderSetup.nonOitBuilder(ModRenderPipeline.HOLO_TRIANGLE)
             .affectsCrumbling()
             .sortOnUpload()
             .createRenderSetup()
@@ -35,7 +35,7 @@ public abstract class ModRenderType {
 
     public static final Function<Identifier, RenderType> HOLO_TEXTURED_TRIANGLE = Util.memoize(location -> RenderType.create(
             MFFSMod.location("holo_textured_triangle").toString(),
-            RenderSetup.builder(ModRenderPipeline.HOLO_TEXTURED_TRIANGLE)
+            RenderSetup.nonOitBuilder(ModRenderPipeline.HOLO_TEXTURED_TRIANGLE)
                 .withTexture("Sampler0", location)
                 .affectsCrumbling()
                 .sortOnUpload()
@@ -45,7 +45,7 @@ public abstract class ModRenderType {
 
     public static final Function<Identifier, RenderType> HOLO_QUAD = Util.memoize(location -> RenderType.create(
             MFFSMod.location("holo_quad").toString(),
-            RenderSetup.builder(ModRenderPipeline.HOLO_QUAD)
+            RenderSetup.nonOitBuilder(ModRenderPipeline.HOLO_QUAD)
                 .withTexture("Sampler0", location)
                 .affectsCrumbling()
                 .sortOnUpload()
@@ -55,7 +55,7 @@ public abstract class ModRenderType {
 
     public static final RenderType BEAM_PARTICLE = RenderType.create(
         MFFSMod.location("beam_particle").toString(),
-        RenderSetup.builder(ModRenderPipeline.BEAM_PARTICLE)
+        RenderSetup.nonOitBuilder(ModRenderPipeline.BEAM_PARTICLE)
             .withTexture("Sampler0", MFFSMod.location("textures/particle/fortron.png"))
             .useLightmap()
             .affectsCrumbling()
@@ -65,7 +65,7 @@ public abstract class ModRenderType {
 
     public static final RenderType BLOCK_FILL = RenderType.create(
         MFFSMod.location("block_fill").toString(),
-        RenderSetup.builder(ModRenderPipeline.BLOCK_FILL)
+        RenderSetup.nonOitBuilder(ModRenderPipeline.BLOCK_FILL)
             .affectsCrumbling()
             .sortOnUpload()
             .setLayeringTransform(VIEW_OFFSET_Z_LAYERING)
@@ -74,7 +74,7 @@ public abstract class ModRenderType {
 
     public static final RenderType BLOCK_OUTLINE = RenderType.create(
         MFFSMod.location("block_outline").toString(),
-        RenderSetup.builder(ModRenderPipeline.BLOCK_OUTLINE)
+        RenderSetup.nonOitBuilder(ModRenderPipeline.BLOCK_OUTLINE)
             .affectsCrumbling()
             .sortOnUpload()
             .setLayeringTransform(VIEW_OFFSET_Z_LAYERING)
