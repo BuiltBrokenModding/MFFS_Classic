@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:blank_card"
+        "recipes": "mffs:blank_card"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

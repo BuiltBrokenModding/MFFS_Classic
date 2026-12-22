@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:fusion_module"
+        "recipes": "mffs:fusion_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

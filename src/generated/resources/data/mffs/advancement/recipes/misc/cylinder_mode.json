@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:cylinder_mode"
+        "recipes": "mffs:cylinder_mode"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

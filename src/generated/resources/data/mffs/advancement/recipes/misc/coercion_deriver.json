@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:coercion_deriver"
+        "recipes": "mffs:coercion_deriver"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

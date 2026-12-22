@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:remote_controller"
+        "recipes": "mffs:remote_controller"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

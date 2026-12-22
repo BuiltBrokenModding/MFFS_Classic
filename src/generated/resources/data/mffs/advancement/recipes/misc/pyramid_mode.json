@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:pyramid_mode"
+        "recipes": "mffs:pyramid_mode"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

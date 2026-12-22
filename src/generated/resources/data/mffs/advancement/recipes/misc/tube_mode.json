@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:tube_mode"
+        "recipes": "mffs:tube_mode"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

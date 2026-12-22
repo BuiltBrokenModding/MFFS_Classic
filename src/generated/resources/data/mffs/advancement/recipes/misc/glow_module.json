@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:glow_module"
+        "recipes": "mffs:glow_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

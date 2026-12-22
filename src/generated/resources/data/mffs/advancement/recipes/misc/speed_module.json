@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:speed_module"
+        "recipes": "mffs:speed_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

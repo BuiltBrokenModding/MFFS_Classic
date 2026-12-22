@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:biometric_identifier"
+        "recipes": "mffs:biometric_identifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

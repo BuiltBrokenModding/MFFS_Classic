@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:anti_spawn_module"
+        "recipes": "mffs:anti_spawn_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

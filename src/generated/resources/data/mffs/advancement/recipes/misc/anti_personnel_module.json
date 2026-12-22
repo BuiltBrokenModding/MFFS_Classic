@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:anti_personnel_module"
+        "recipes": "mffs:anti_personnel_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

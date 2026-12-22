@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:stabilization_module"
+        "recipes": "mffs:stabilization_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

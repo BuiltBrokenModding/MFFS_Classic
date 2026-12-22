@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:camouflage_module"
+        "recipes": "mffs:camouflage_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

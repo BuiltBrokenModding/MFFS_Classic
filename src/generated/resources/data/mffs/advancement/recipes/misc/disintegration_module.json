@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mffs:disintegration_module"
+        "recipes": "mffs:disintegration_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
