@@ -6,7 +6,7 @@ import dev.su5ed.mffs.menu.InterdictionMatrixMenu;
 import dev.su5ed.mffs.network.SwitchConfiscationModePacket;
 import dev.su5ed.mffs.util.ModUtil;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
-import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -48,6 +48,6 @@ public class InterdictionMatrixScreen extends FortronScreen<InterdictionMatrixMe
         guiGraphics.text(this.font, ModUtil.translate("screen", "filter_mode"), 9, 32, GuiColors.DARK_GREY, false);
 
         drawWithTooltip(guiGraphics, 8, 110, GuiColors.DARK_GREY, "fortron", this.menu.blockEntity.fortronStorage.getStoredFortron(), this.menu.blockEntity.fortronStorage.getFortronCapacity());
-        guiGraphics.text(this.font, ModUtil.translate("screen", "fortron_cost", "-", this.menu.getClientFortronCost() * 20), 120, 121, ChatFormatting.DARK_RED.getColor(), false);
+        guiGraphics.text(this.font, ModUtil.translate("screen", "fortron_cost", "-", this.menu.getClientFortronCost() * 20), 120, 121, 0xFF000000 | TextColor.DARK_RED.getValue(), false);
     }
 }

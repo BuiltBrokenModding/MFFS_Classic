@@ -19,8 +19,6 @@ public abstract class ModRenderType {
             MFFSMod.location("holo_entity").toString(),
             RenderSetup.builder(ModRenderPipeline.HOLO_ENTITY)
                 .withTexture("Sampler0", location)
-                .useLightmap()
-                .useOverlay()
                 .affectsCrumbling()
                 .sortOnUpload()
                 .createRenderSetup()
@@ -30,8 +28,6 @@ public abstract class ModRenderType {
     public static final RenderType HOLO_TRIANGLE = RenderType.create(
         MFFSMod.location("holo_triangle").toString(),
         RenderSetup.builder(ModRenderPipeline.HOLO_TRIANGLE)
-            .useLightmap()
-            .useOverlay()
             .affectsCrumbling()
             .sortOnUpload()
             .createRenderSetup()
@@ -41,8 +37,6 @@ public abstract class ModRenderType {
             MFFSMod.location("holo_textured_triangle").toString(),
             RenderSetup.builder(ModRenderPipeline.HOLO_TEXTURED_TRIANGLE)
                 .withTexture("Sampler0", location)
-                .useLightmap()
-                .useOverlay()
                 .affectsCrumbling()
                 .sortOnUpload()
                 .createRenderSetup()
@@ -53,8 +47,6 @@ public abstract class ModRenderType {
             MFFSMod.location("holo_quad").toString(),
             RenderSetup.builder(ModRenderPipeline.HOLO_QUAD)
                 .withTexture("Sampler0", location)
-                .useLightmap()
-                .useOverlay()
                 .affectsCrumbling()
                 .sortOnUpload()
                 .createRenderSetup()
@@ -66,7 +58,6 @@ public abstract class ModRenderType {
         RenderSetup.builder(ModRenderPipeline.BEAM_PARTICLE)
             .withTexture("Sampler0", MFFSMod.location("textures/particle/fortron.png"))
             .useLightmap()
-            .useOverlay()
             .affectsCrumbling()
             .sortOnUpload()
             .createRenderSetup()
@@ -75,8 +66,6 @@ public abstract class ModRenderType {
     public static final RenderType BLOCK_FILL = RenderType.create(
         MFFSMod.location("block_fill").toString(),
         RenderSetup.builder(ModRenderPipeline.BLOCK_FILL)
-            .useLightmap()
-            .useOverlay()
             .affectsCrumbling()
             .sortOnUpload()
             .setLayeringTransform(VIEW_OFFSET_Z_LAYERING)
@@ -86,8 +75,6 @@ public abstract class ModRenderType {
     public static final RenderType BLOCK_OUTLINE = RenderType.create(
         MFFSMod.location("block_outline").toString(),
         RenderSetup.builder(ModRenderPipeline.BLOCK_OUTLINE)
-            .useLightmap()
-            .useOverlay()
             .affectsCrumbling()
             .sortOnUpload()
             .setLayeringTransform(VIEW_OFFSET_Z_LAYERING)

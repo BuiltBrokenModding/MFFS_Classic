@@ -2,7 +2,7 @@ import me.modmuss50.mpp.ReleaseType
 
 plugins {
     `maven-publish`
-    id("net.neoforged.moddev") version "2.0.141"
+    id("net.neoforged.moddev") version "2.0.151"
     id("me.modmuss50.mod-publish-plugin") version "2.1.1"
     id("wtf.gofancy.git-changelog") version "1.1.+"
     id("org.moddedmc.wiki.toolkit") version "0.6.+"
@@ -15,7 +15,6 @@ val curseForgeId = project.property("curseForgeId") as String
 val modrinthId = project.property("modrinthId") as String
 val versionJei = project.property("versionJei") as String
 val versionJade = project.property("versionJade") as String
-val versionPatchouli = project.property("versionPatchouli") as String
 val versionStreamex = project.property("versionStreamex") as String
 
 val versionMc = project.property("versionMc") as String
@@ -65,6 +64,9 @@ neoForge {
 }
 
 wiki {
+    exporter {
+        version.set("2.7.0+26.2")
+    }
     docs {
         register("mffs") {
             root = file("docs")
@@ -102,13 +104,12 @@ dependencies {
     implementation(jarJar(group = "one.util", name = "streamex", version = versionStreamex))
 
     // compile against the JEI API but do not include it at runtime     
-    compileOnly("mezz.jei:jei-26.1.2-common-api:$versionJei")
-    compileOnly("mezz.jei:jei-26.1.2-neoforge-api:$versionJei")
+    compileOnly("mezz.jei:jei-26.2-common-api:$versionJei")
+    compileOnly("mezz.jei:jei-26.2-neoforge-api:$versionJei")
     // at runtime, use the full JEI jar for NeoForge
-    runtimeOnly("mezz.jei:jei-26.1.2-neoforge:$versionJei")
+    runtimeOnly("mezz.jei:jei-26.2-neoforge:$versionJei")
 
     implementation("maven.modrinth:jade:$versionJade")
-    runtimeOnly("maven.modrinth:nU0bVIaL:2CsnFLom") // Patchouli
 }
 
 tasks {

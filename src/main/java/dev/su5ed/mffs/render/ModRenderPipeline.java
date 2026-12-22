@@ -1,47 +1,53 @@
 package dev.su5ed.mffs.render;
 
+import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.su5ed.mffs.MFFSMod;
+import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 
 import static net.minecraft.client.renderer.RenderPipelines.*;
 
 public class ModRenderPipeline {
-    public static final RenderPipeline HOLO_ENTITY = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+    public static final RenderPipeline HOLO_ENTITY = RenderPipeline.builder(MATRICES_FOG_SNIPPET)
         .withLocation(MFFSMod.location("pipeline/holo_entity"))
         .withShaderDefine("EMISSIVE")
         .withShaderDefine("NO_OVERLAY")
         .withShaderDefine("NO_CARDINAL_LIGHTING")
         .withVertexShader("core/entity")
         .withFragmentShader("core/entity")
-        .withSampler("Sampler0")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
         .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-        .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
+        .withVertexBinding(0, DefaultVertexFormat.ENTITY)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
         .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
         .build();
 
-    public static final RenderPipeline HOLO_TRIANGLE = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+    public static final RenderPipeline HOLO_TRIANGLE = RenderPipeline.builder(GLOBALS_SNIPPET)
+        .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
         .withLocation(MFFSMod.location("pipeline/holo_triangle"))
         .withVertexShader("core/position_color")
         .withFragmentShader("core/position_color")
         .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-        .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+        .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
         .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
         .build();
 
-    public static final RenderPipeline HOLO_TEXTURED_TRIANGLE = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+    public static final RenderPipeline HOLO_TEXTURED_TRIANGLE = RenderPipeline.builder(GLOBALS_SNIPPET)
+        .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
         .withLocation(MFFSMod.location("pipeline/holo_textured_triangle"))
         .withVertexShader("core/position_tex")
         .withFragmentShader("core/position_tex")
-        .withSampler("Sampler0")
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
         .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-        .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.TRIANGLES)
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX)
+        .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
         .withCull(false)
         .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
         .build();

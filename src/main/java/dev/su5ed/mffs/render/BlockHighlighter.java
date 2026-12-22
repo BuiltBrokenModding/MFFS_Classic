@@ -11,6 +11,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -19,7 +20,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3d;
-import org.lwjgl.opengl.GL11;
 
 /**
  * Modified version of DarkKronicle's BetterBlockOutline renderer.<br>
@@ -38,28 +38,30 @@ public final class BlockHighlighter {
     public static final Color LIGHT_GREEN = new Color(0, 1, 0, 0.15F);
     public static final Color LIGHT_RED = new Color(1, 0, 0, 0.25F);
 
-    public static void highlightBlock(PoseStack pose, Vec3 cameraPos, BlockPos pos, Color color) {
-        highlightArea(pose, cameraPos, Shapes.create(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1), color);
+    public static void highlightBlock(SubmitNodeCollector collector, PoseStack pose, Vec3 cameraPos, BlockPos pos, Color color) {
+        highlightArea(collector, pose, cameraPos, Shapes.create(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1), color);
     }
 
-    public static void highlightArea(PoseStack pose, Vec3 cameraPos, BlockPos from, BlockPos to) {
+    public static void highlightArea(SubmitNodeCollector collector, PoseStack pose, Vec3 cameraPos, BlockPos from, BlockPos to) {
         AABB area = AABB.encapsulatingFullBlocks(from, to);
         VoxelShape shape = Shapes.create(area);
-        highlightArea(pose, cameraPos, shape, null);
+        highlightArea(collector, pose, cameraPos, shape, null);
     }
 
-    public static void highlightArea(PoseStack pose, Vec3 cameraPos, VoxelShape shape, @Nullable Color fillColor) {
+    public static void highlightArea(SubmitNodeCollector collector, PoseStack pose, Vec3 cameraPos, VoxelShape shape, @Nullable Color fillColor) {
         pose.pushPose();
         pose.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
 
         // Allow glass and other translucent/transparent objects to render properly
         if (fillColor != null) {
-            VertexConsumer fillBuffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(ModRenderType.BLOCK_FILL);
-            drawOutlineBoxes(fillBuffer, pose, fillColor, shape);
+            collector.submitCustomGeometry(pose, ModRenderType.BLOCK_FILL, (entry, fillBuffer) ->
+                drawOutlineBoxes(fillBuffer, entry, fillColor, shape)
+            );
         }
 
-        VertexConsumer outlineBuffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(ModRenderType.BLOCK_OUTLINE);
-        drawOutlineLines(outlineBuffer, pose, OUTLINE_COLOR, shape);
+        collector.submitCustomGeometry(pose, ModRenderType.BLOCK_OUTLINE, (entry, outlineBuffer) ->
+            drawOutlineLines(outlineBuffer, entry, OUTLINE_COLOR, shape)
+        );
 
         pose.popPose();
     }
@@ -67,9 +69,7 @@ public final class BlockHighlighter {
     /**
      * Draws boxes for an outline. Depth and blending should be set before this is called.
      */
-    private static void drawOutlineBoxes(VertexConsumer buffer, PoseStack matrices, Color color, VoxelShape outline) {
-        PoseStack.Pose entry = matrices.last();
-
+    private static void drawOutlineBoxes(VertexConsumer buffer, PoseStack.Pose entry, Color color, VoxelShape outline) {
         // Divide into each edge and draw all of them
         outline.forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) -> {
             // Fix Z fighting
@@ -87,13 +87,8 @@ public final class BlockHighlighter {
      * Renders an outline, sets shader and smooth lines.
      * Before calling blend and depth should be set
      */
-    private static void drawOutlineLines(VertexConsumer buffer, PoseStack matrices, Color color, VoxelShape outline) {
-        GL11.glEnable(GL11.GL_LINE_SMOOTH);
-
-        drawOutlineLine(matrices.last(), buffer, color, outline);
-
-        // Revert some changes
-        GL11.glDisable(GL11.GL_LINE_SMOOTH);
+    private static void drawOutlineLines(VertexConsumer buffer, PoseStack.Pose entry, Color color, VoxelShape outline) {
+        drawOutlineLine(entry, buffer, color, outline);
     }
 
     /**

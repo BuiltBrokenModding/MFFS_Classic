@@ -9,7 +9,7 @@ import dev.su5ed.mffs.util.loot.DamageSourceTrigger;
 import dev.su5ed.mffs.util.loot.FieldShapeTrigger;
 import dev.su5ed.mffs.util.loot.GuideBookTrigger;
 import dev.su5ed.mffs.util.loot.MenuInventoryTrigger;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

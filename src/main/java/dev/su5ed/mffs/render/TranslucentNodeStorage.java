@@ -8,9 +8,6 @@ import dev.su5ed.mffs.util.TranslucentVertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.OutlineBufferSource;
-import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.BlockQuadOutput;
@@ -18,12 +15,14 @@ import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.feature.BlockFeatureRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -31,6 +30,7 @@ import java.util.List;
 
 // Adapted from https://github.com/ApexStudios-Dev/ApexCore/blob/29d28e1fd19e4eba198a8415d5516162f4cb6cc3/src/main/java/dev/apexstudios/apexcore/client/placement/GhostNodeStorage.java
 public class TranslucentNodeStorage extends DelegateNodeCollector {
+    private static final Direction[] DIRECTIONS = Direction.values();
     private final RenderType renderType;
     private final ParticleColor color;
     private final int alpha;
@@ -54,7 +54,7 @@ public class TranslucentNodeStorage extends DelegateNodeCollector {
     }
 
     @Override
-    public void submitMovingBlock(PoseStack poseStack, MovingBlockRenderState renderState) {
+    public void submitMovingBlock(PoseStack poseStack, MovingBlockRenderState renderState, int outlineColor) {
         submitBlock(
             poseStack,
             RenderTypes.translucentMovingBlock(),
@@ -74,8 +74,8 @@ public class TranslucentNodeStorage extends DelegateNodeCollector {
 
     @Override
     public <S> void submitModel(Model<? super S> model, S renderState, PoseStack poseStack, RenderType renderType, int packedLight,
-                                int packedOverlay, int tintColor, @Nullable TextureAtlasSprite sprite, int outlineColor,
-                                ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
+                            int packedOverlay, int tintColor, @Nullable TextureAtlasSprite sprite, int outlineColor,
+                            ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
     ) {
         submitCustomGeometry(poseStack, (pose, consumer) -> {
             model.setupAnim(renderState);
@@ -85,7 +85,7 @@ public class TranslucentNodeStorage extends DelegateNodeCollector {
 
     @Override
     public void submitModelPart(ModelPart modelPart, PoseStack poseStack, RenderType renderType, int packedLight, int packedOverlay,
-                                @Nullable TextureAtlasSprite sprite, boolean sheeted, boolean hasFoil, int tintColor,
+                                @Nullable TextureAtlasSprite sprite, int tintColor,
                                 ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay, int outlineColor
     ) {
         submitCustomGeometry(poseStack, (pose, consumer) ->
@@ -93,8 +93,7 @@ public class TranslucentNodeStorage extends DelegateNodeCollector {
         );
     }
 
-    private void submitCustomGeometry(PoseStack poseStack, CustomGeometryRenderer renderer
-    ) {
+    private void submitCustomGeometry(PoseStack poseStack, CustomGeometryRenderer renderer) {
         super.submitCustomGeometry(
             poseStack,
             this.renderType,
@@ -146,7 +145,26 @@ public class TranslucentNodeStorage extends DelegateNodeCollector {
         quadInstance.setOverlayCoords(overlayCoords);
 
         for (BlockStateModelPart part : parts) {
-            BlockFeatureRenderer.putPartQuads(part, pose, quadInstance, tintLayers, consumer, null);
+            putPartQuads(part, pose, quadInstance, tintLayers, consumer);
         }
+    }
+
+    private static void putPartQuads(BlockStateModelPart part, PoseStack.Pose pose, QuadInstance quadInstance, int[] tintLayers, VertexConsumer buffer) {
+        for (Direction direction : DIRECTIONS) {
+            for (BakedQuad quad : part.getQuads(direction)) {
+                putQuad(pose, quad, quadInstance, -1, tintLayers, buffer);
+            }
+        }
+
+        for (BakedQuad quad : part.getQuads(null)) {
+            putQuad(pose, quad, quadInstance, -1, tintLayers, buffer);
+        }
+    }
+
+    private static void putQuad(PoseStack.Pose pose, BakedQuad quad, QuadInstance instance, int baseTintColor, int[] tintLayers, VertexConsumer buffer) {
+        int tintIndex = quad.materialInfo().tintIndex();
+        boolean useTintLayer = tintIndex != -1 && tintIndex < tintLayers.length;
+        instance.setColor(useTintLayer ? ARGB.multiply(baseTintColor, tintLayers[tintIndex]) : baseTintColor);
+        buffer.putBakedQuad(pose, quad, instance);
     }
 }

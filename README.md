@@ -46,9 +46,9 @@ versions will not receive further updates from us maintainers, pull requests for
 
 | Minecraft version | Channel   | Status                             |
 |-------------------|-----------|------------------------------------|
-| 26.1.x            | 🟢 Latest | All new features and bugfixes.     |
+| 26.2.x            | 🟢 Latest | All new features and bugfixes.     |
+| 26.x            | 🟡️ LTS   | Bugfixes and non-breaking updates. |
 | 1.21.1            | 🟡️ LTS   | Bugfixes and non-breaking updates. |
-| 1.20.1            | 🟡️ LTS   | Bugfixes and non-breaking updates. |
 | Other             | 🔴 EOL    | Unsupported                        |
 
 ## Contributing

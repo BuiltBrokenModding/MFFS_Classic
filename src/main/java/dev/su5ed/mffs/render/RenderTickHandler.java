@@ -25,18 +25,18 @@
 package dev.su5ed.mffs.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.su5ed.mffs.MFFSMod;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import one.util.streamex.EntryStream;
 import one.util.streamex.StreamEx;
 
@@ -60,20 +60,22 @@ public final class RenderTickHandler {
     }
 
     @SubscribeEvent
-    public static void renderLevelLate(RenderLevelStageEvent.AfterWeather event) {
+    public static void onSubmitCustomGeometry(SubmitCustomGeometryEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
+        SubmitNodeCollector collector = event.getSubmitNodeCollector();
         PoseStack poseStack = event.getPoseStack();
-        int ticks = event.getLevelRenderer().getTicks();
+        LevelRenderState levelRenderState = event.getLevelRenderState();
+        int ticks = (int) levelRenderState.gameTime;
         DeltaTracker partialTicks = minecraft.getDeltaTracker();
-        MultiBufferSource.BufferSource bufferSource = minecraft.renderBuffers().bufferSource();
+        float partialTick = partialTicks.getGameTimeDeltaPartialTick(false);
 
         poseStack.pushPose();
         // here we translate based on the inverse position of the client viewing camera to get back to 0, 0, 0
-        Vec3 camPos = event.getLevelRenderState().cameraRenderState.pos;
+        Vec3 camPos = levelRenderState.cameraRenderState.pos;
         poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
 
         // Render
-        Consumer<TransparentRenderInfo> consumer = info -> info.render(poseStack, bufferSource, ticks, partialTicks.getGameTimeDeltaPartialTick(false));
+        Consumer<TransparentRenderInfo> consumer = info -> info.render(collector, poseStack, ticks, partialTick);
         if (transparentRenderers.size() == 1) {
             //If we only have one render holoType we don't need to bother calculating any distances
             EntryStream.of(transparentRenderers)
@@ -104,14 +106,15 @@ public final class RenderTickHandler {
             this(renderType, renders, 0);
         }
 
-        private void render(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, int ticks, float partialTicks) {
-            //Batch all renders for a single render holoType into a single buffer addition
-            VertexConsumer buffer = bufferSource.getBuffer(this.renderType);
+        private void render(SubmitNodeCollector collector, PoseStack poseStack, int ticks, float partialTick) {
             for (LazyRenderer renderer : this.renders) {
-                //Note: We don't bother sorting renders in a specific render holoType as we assume the render holoType has sortOnUpload as true
-                renderer.render(poseStack, buffer, ticks, partialTicks);
+                RenderType renderType = renderer.renderType(this.renderType, ticks, partialTick);
+                collector.submitCustomGeometry(
+                    poseStack,
+                    renderType,
+                    (pose, buffer) -> renderer.render(TranslucentNodeStorage.toStack(pose), buffer, ticks, partialTick)
+                );
             }
-            bufferSource.endBatch(this.renderType);
         }
     }
 

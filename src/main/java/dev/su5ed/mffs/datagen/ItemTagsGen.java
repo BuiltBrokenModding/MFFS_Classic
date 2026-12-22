@@ -18,8 +18,8 @@ public class ItemTagsGen extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        tag(ModTags.FORTRON_FUEL).add(Items.LAPIS_LAZULI, Items.QUARTZ);
-        tag(ModTags.INGOTS_STEEL).add(ModItems.STEEL_INGOT.get());
+        tag(ModTags.FORTRON_FUEL).add(Items.LAPIS_LAZULI.builtInRegistryHolder().key(), Items.QUARTZ.builtInRegistryHolder().key());
+        tag(ModTags.INGOTS_STEEL).add(ModItems.STEEL_INGOT.get().builtInRegistryHolder().key());
     }
 
     @Override

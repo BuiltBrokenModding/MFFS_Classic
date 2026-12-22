@@ -43,7 +43,6 @@ public abstract class BaseScreen<T extends AbstractContainerMenu> extends Abstra
 
         extractContents(guiGraphics, mouseX, mouseY, partialTick);
         extractCarriedItem(guiGraphics, mouseX, mouseY);
-        extractSnapbackItem(guiGraphics);
 
         extractForeground(guiGraphics, mouseX, mouseY, partialTick);
         extractTooltip(guiGraphics, mouseX, mouseY);

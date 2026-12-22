@@ -8,10 +8,8 @@ import dev.su5ed.mffs.render.model.ForceCubeModel;
 import dev.su5ed.mffs.render.model.ForceTubeModel;
 import dev.su5ed.mffs.util.TranslucentVertexConsumer;
 import dev.su5ed.mffs.util.projector.ModProjectorModes;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ARGB;
@@ -91,19 +89,23 @@ public final class ProjectorModeRenderer {
         private static final int MAX = MODES.size() * PERIOD;
 
         @Override
+        public RenderType renderType(RenderType defaultType, int renderTick, float partialTick) {
+            float ticks = renderTick + partialTick;
+            ProjectorMode mode = MODES.get((int) ((ticks % MAX) / (double) PERIOD));
+            return RENDERERS.get(mode).renderType();
+        }
+
+        @Override
         public void render(PoseStack poseStack, VertexConsumer buffer, int renderTick, float partialTick) {
             float ticks = renderTick + partialTick;
-            MultiBufferSource.BufferSource source = Minecraft.getInstance().renderBuffers().bufferSource();
             int index = (int) ((ticks % MAX) / (double) PERIOD);
             ProjectorMode mode = MODES.get(index);
             RendererInfo info = RENDERERS.get(mode);
             LazyRenderer renderer = info.createRenderer(this.centerPos, this.modelFactory);
             float alpha = (float) -Math.pow(Math.sin((ticks + PERIOD / 2.0) * (Math.PI / (double) PERIOD)), 20) + 1;
 
-            VertexConsumer actualConsumer = source.getBuffer(info.renderType);
-            VertexConsumer wrapped = new TranslucentVertexConsumer(actualConsumer, null, (int) (alpha * 255));
+            VertexConsumer wrapped = new TranslucentVertexConsumer(buffer, null, (int) (alpha * 255));
             renderer.render(poseStack, wrapped, renderTick, partialTick);
-            source.getBuffer(ForceCubeModel.RENDER_TYPE);
         }
     }
 
