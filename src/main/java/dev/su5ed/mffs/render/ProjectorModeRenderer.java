@@ -80,8 +80,8 @@ public final class ProjectorModeRenderer {
 
         poseStack.scale(scale, scale, scale);
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(ticks * 4L));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(36 + ticks * 4L));
+        poseStack.rotateDegrees(Axis.YP, ticks * 4L);
+        poseStack.rotateDegrees(Axis.ZP, 36 + ticks * 4L);
     }
 
     private record CustomModeRenderer(Vec3 centerPos, Function<ModelLayerLocation, ModelPart> modelFactory) implements LazyRenderer {
@@ -160,7 +160,7 @@ public final class ProjectorModeRenderer {
 
             poseStack.pushPose();
             hoverObject(poseStack, ticks, 1, this.centerPos);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+            poseStack.rotateDegrees(Axis.ZP, 180);
 
             Vector3f translation = new Vector3f(0, -0.4F, 0);
             Matrix4f mat = poseStack.last().pose();

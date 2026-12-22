@@ -60,7 +60,7 @@ public class ForceFieldBlockImpl extends Block implements ForceFieldBlock, Entit
             .isValidSpawn(Blocks::never)
             .isRedstoneConductor((a, b, c) -> false)
             .isSuffocating((a, b, c) -> false)
-            .isViewBlocking((a, b, c) -> false)
+            .isViewBlocking((a, b, c, d) -> false)
             .destroyTime(-1)
             .strength(-1.0F, 3600000.0F)
             .noLootTable());

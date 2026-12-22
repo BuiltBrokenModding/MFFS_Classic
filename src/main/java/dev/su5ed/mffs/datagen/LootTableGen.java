@@ -1,16 +1,19 @@
 package dev.su5ed.mffs.datagen;
 
+import dev.su5ed.mffs.MFFSMod;
 import dev.su5ed.mffs.block.BaseEntityBlock;
 import dev.su5ed.mffs.setup.ModBlocks;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.DynamicLoot;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import one.util.streamex.StreamEx;
 
 import java.util.Collections;
@@ -25,22 +28,38 @@ final class LootTableGen {
             .<Block>map(Supplier::get)
             .toList();
 
-        public ModBlockLoot(HolderLookup.Provider provider) {
-            super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), provider);
+        public ModBlockLoot(LootTableSubProvider.Context output) {
+            super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), output);
         }
 
         @Override
         protected void generate() {
             for (Block block : this.blocks) {
                 add(block, LootTable.lootTable()
-                    .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block))))
-                    .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(DynamicLoot.dynamicEntry(BaseEntityBlock.CONTENT_KEY)))));
+                    .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(block))))
+                    .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(DynamicLoot.dynamicEntry(BaseEntityBlock.CONTENT_KEY)))));
             }
         }
 
         @Override
         protected Iterable<Block> getKnownBlocks() {
             return this.blocks;
+        }
+    }
+
+    public static class ModItemLoot implements LootTableSubProvider {
+        private final LootTableSubProvider.Context output;
+
+        public ModItemLoot(LootTableSubProvider.Context output) {
+            this.output = output;
+        }
+
+        @Override
+        public void run() {
+            this.output.accept(
+                ResourceKey.create(Registries.LOOT_TABLE, MFFSMod.location("grant_book_on_first_join")),
+                LootTable.lootTable()
+            );
         }
     }
 }

@@ -31,7 +31,7 @@ public final class MFFSMod {
         ModDataComponentTypes.init(bus);
 
         container.registerConfig(ModConfig.Type.CLIENT, MFFSConfig.CLIENT_SPEC);
-        container.registerConfig(ModConfig.Type.COMMON, MFFSConfig.COMMON_SPEC);
+        container.registerConfig(ModConfig.Type.LOCAL, MFFSConfig.COMMON_SPEC);
 
         NeoForge.EVENT_BUS.register(ModEventHandler.class);
         NeoForge.EVENT_BUS.addListener(IdentificationCardItem::onLivingEntityInteract);

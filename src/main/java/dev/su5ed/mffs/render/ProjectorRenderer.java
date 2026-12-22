@@ -86,7 +86,7 @@ public class ProjectorRenderer implements BlockEntityRenderer<ProjectorBlockEnti
         poseStack.pushPose();
         poseStack.translate(0.5, -0.75, 0.5);
         float activePartial = renderState.isActive ? renderState.partialTick : 0;
-        poseStack.mulPose(Axis.YN.rotationDegrees((renderState.animation + activePartial) * renderState.animationSpeed));
+        poseStack.rotateDegrees(Axis.YN, (renderState.animation + activePartial) * renderState.animationSpeed);
 
         nodeCollector.submitModelPart(this.rotor, poseStack, RenderTypes.entityTranslucent(texture), renderState.lightCoords, OverlayTexture.NO_OVERLAY, null);
 
@@ -112,7 +112,7 @@ public class ProjectorRenderer implements BlockEntityRenderer<ProjectorBlockEnti
             double xDifference = playerPos.x - (bePos.getX() + 0.5D);
             double zDifference = playerPos.z - (bePos.getZ() + 0.5D);
             float rotation = (float) Math.toDegrees(Math.atan2(zDifference, xDifference));
-            poseStack.mulPose(Axis.YP.rotationDegrees(-rotation + 27.0F));
+            poseStack.rotateDegrees(Axis.YP, -rotation + 27.0F);
 
             float height = 2.0F;
             float width = 2.0F;

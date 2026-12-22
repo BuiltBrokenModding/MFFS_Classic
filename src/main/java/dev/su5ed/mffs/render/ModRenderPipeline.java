@@ -1,12 +1,12 @@
 package dev.su5ed.mffs.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.su5ed.mffs.MFFSMod;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -29,7 +29,8 @@ public class ModRenderPipeline {
         .build();
 
     public static final RenderPipeline HOLO_TRIANGLE = RenderPipeline.builder(GLOBALS_SNIPPET)
-        .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
         .withLocation(MFFSMod.location("pipeline/holo_triangle"))
         .withVertexShader("core/position_color")
         .withFragmentShader("core/position_color")
@@ -40,7 +41,8 @@ public class ModRenderPipeline {
         .build();
 
     public static final RenderPipeline HOLO_TEXTURED_TRIANGLE = RenderPipeline.builder(GLOBALS_SNIPPET)
-        .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
         .withLocation(MFFSMod.location("pipeline/holo_textured_triangle"))
         .withVertexShader("core/position_tex")
         .withFragmentShader("core/position_tex")

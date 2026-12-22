@@ -63,14 +63,14 @@ public abstract class BaseScreen<T extends AbstractContainerMenu> extends Abstra
                 .map(t -> ClientTooltipComponent.create(t.getVisualOrderText()))
                 .toList();
             if (!clientTooltips.isEmpty()) {
-                guiGraphics.tooltip(this.font, clientTooltips, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+                guiGraphics.tooltip(this.font, clientTooltips, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
             }
         } else if (!this.tooltips.isEmpty()) {
             StreamEx.of(this.tooltips)
                 .filter(coord -> isHovering(coord.x, coord.y, coord.width, coord.height, mouseX, mouseY))
                 .forEach(coord -> {
                     ClientTooltipComponent tooltip = ClientTooltipComponent.create(coord.tooltip.getVisualOrderText());
-                    guiGraphics.tooltip(this.font, List.of(tooltip), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+                    guiGraphics.tooltip(this.font, List.of(tooltip), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
                 });
         }
 

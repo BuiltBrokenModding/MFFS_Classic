@@ -57,8 +57,8 @@ public class BiometricIdentifierRenderer implements BlockEntityRenderer<Biometri
 
             poseStack.pushPose();
             poseStack.translate(0.5D, 0.5D, 0.5D);
-            poseStack.mulPose(Axis.YN.rotationDegrees(facing.toYRot()));
-            poseStack.mulPose(Axis.XP.rotationDegrees(25));
+            poseStack.rotateDegrees(Axis.YN, facing.toYRot());
+            poseStack.rotateDegrees(Axis.XP, 25);
             float offset = 0.4F * (0.5F - quadraticCurve(Math.min(0.05F + renderState.animation / 50F, 0.5F)));
             float alpha = Math.clamp(-1F + renderState.animation / 4F, 0, 1);
             poseStack.translate(-0.5, -0.65 - offset, -0.5 - offset * 0.6);

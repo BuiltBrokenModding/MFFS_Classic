@@ -7,7 +7,6 @@ import dev.su5ed.mffs.render.particle.ParticleColor;
 import dev.su5ed.mffs.util.TranslucentVertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.BlockQuadOutput;
@@ -15,10 +14,9 @@ import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.UvMapping;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -74,23 +72,12 @@ public class TranslucentNodeStorage extends DelegateNodeCollector {
 
     @Override
     public <S> void submitModel(Model<? super S> model, S renderState, PoseStack poseStack, RenderType renderType, int packedLight,
-                            int packedOverlay, int tintColor, @Nullable TextureAtlasSprite sprite, int outlineColor,
-                            ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
+                            int packedOverlay, int tintColor, @Nullable UvMapping uvMapping, int outlineColor
     ) {
         submitCustomGeometry(poseStack, (pose, consumer) -> {
             model.setupAnim(renderState);
-            model.renderToBuffer(toStack(pose), wrap(sprite, consumer), packedLight, packedOverlay, tintColor);
+            model.renderToBuffer(toStack(pose), wrap(uvMapping, consumer), packedLight, packedOverlay, tintColor);
         });
-    }
-
-    @Override
-    public void submitModelPart(ModelPart modelPart, PoseStack poseStack, RenderType renderType, int packedLight, int packedOverlay,
-                                @Nullable TextureAtlasSprite sprite, int tintColor,
-                                ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay, int outlineColor
-    ) {
-        submitCustomGeometry(poseStack, (pose, consumer) ->
-            modelPart.render(toStack(pose), wrap(sprite, consumer), packedLight, packedOverlay, tintColor)
-        );
     }
 
     private void submitCustomGeometry(PoseStack poseStack, CustomGeometryRenderer renderer) {
@@ -134,8 +121,8 @@ public class TranslucentNodeStorage extends DelegateNodeCollector {
         return stack;
     }
 
-    public static VertexConsumer wrap(@Nullable TextureAtlasSprite sprite, VertexConsumer consumer) {
-        return sprite == null ? consumer : sprite.wrap(consumer);
+    public static VertexConsumer wrap(@Nullable UvMapping uvMapping, VertexConsumer consumer) {
+        return uvMapping == null ? consumer : uvMapping.wrap(consumer);
     }
 
     private void renderBlockModelSubmits(PoseStack.Pose pose, VertexConsumer consumer, List<BlockStateModelPart> parts, int[] tintLayers, int lightCoords, int overlayCoords) {

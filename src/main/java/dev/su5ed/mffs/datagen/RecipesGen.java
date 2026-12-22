@@ -3,11 +3,11 @@ package dev.su5ed.mffs.datagen;
 import dev.su5ed.mffs.MFFSMod;
 import dev.su5ed.mffs.setup.ModItems;
 import dev.su5ed.mffs.setup.ModTags;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -20,31 +20,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.NeoForgeConditions;
 
-import java.util.concurrent.CompletableFuture;
-
 public class RecipesGen extends RecipeProvider {
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-            super(output, lookupProvider);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider lookupProvider, RecipeOutput output) {
-            return new RecipesGen(lookupProvider, output);
-        }
-
-        @Override
-        public String getName() {
-            return "NeoForge recipes";
-        }
-    }
-
-    public RecipesGen(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public RecipesGen(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput, MFFSMod.MODID);
     }
 
     @Override
@@ -345,7 +328,7 @@ public class RecipesGen extends RecipeProvider {
 
         shaped(RecipeCategory.MISC, ModItems.INVERTER_MODULE.get())
             .define('F', ModItems.FOCUS_MATRIX.get())
-            .define('L', Tags.Items.STORAGE_BLOCKS_LAPIS)
+            .define('L', Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
             .pattern("L")
             .pattern("F")
             .pattern("L")
@@ -381,8 +364,8 @@ public class RecipesGen extends RecipeProvider {
 
         shaped(RecipeCategory.MISC, ModItems.BLOCK_ACCESS_MODULE.get())
             .define('F', ModItems.FOCUS_MATRIX.get())
-            .define('C', Tags.Items.CHESTS_WOODEN)
-            .define('I', Tags.Items.STORAGE_BLOCKS_IRON)
+            .define('C', Tags.BlockItems.CHESTS_WOODEN.item())
+            .define('I', Tags.BlockItems.STORAGE_BLOCKS_IRON.item())
             .pattern(" C ")
             .pattern("IFI")
             .pattern(" C ")
@@ -391,7 +374,7 @@ public class RecipesGen extends RecipeProvider {
 
         shaped(RecipeCategory.MISC, ModItems.BLOCK_ALTER_MODULE.get())
             .define('M', ModItems.BLOCK_ACCESS_MODULE.get())
-            .define('G', Tags.Items.STORAGE_BLOCKS_GOLD)
+            .define('G', Tags.BlockItems.STORAGE_BLOCKS_GOLD.item())
             .pattern(" G ")
             .pattern("GMG")
             .pattern(" G ")

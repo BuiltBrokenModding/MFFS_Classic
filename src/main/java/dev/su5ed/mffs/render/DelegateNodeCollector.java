@@ -14,8 +14,8 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.renderer.texture.UvMapping;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -55,6 +55,11 @@ public class DelegateNodeCollector implements SubmitNodeCollector {
     }
 
     @Override
+    public void submitTextBackground(PoseStack poseStack, float x0, float y0, float x1, float y1, int color, Font.DisplayMode displayMode, int lightCoords) {
+        delegate.submitTextBackground(poseStack, x0, y0, x1, y1, color, displayMode, lightCoords);
+    }
+
+    @Override
     public void submitFlame(PoseStack poseStack, EntityRenderState renderState, Quaternionf rotation) {
         delegate.submitFlame(poseStack, renderState, rotation);
     }
@@ -66,10 +71,16 @@ public class DelegateNodeCollector implements SubmitNodeCollector {
 
     @Override
     public <S> void submitModel(Model<? super S> model, S renderState, PoseStack poseStack, RenderType renderType, int packedLight,
-                            int packedOverlay, int tintColor, @Nullable TextureAtlasSprite sprite, int outlineColor,
-                            ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
+                            int packedOverlay, int tintColor, @Nullable UvMapping uvMapping, int outlineColor
     ) {
-        delegate.submitModel(model, renderState, poseStack, renderType, packedLight, packedOverlay, tintColor, sprite, outlineColor, crumblingOverlay);
+        delegate.submitModel(model, renderState, poseStack, renderType, packedLight, packedOverlay, tintColor, uvMapping, outlineColor);
+    }
+
+    @Override
+    public <S> void submitCrumblingOverlay(Model<? super S> model, S renderState, PoseStack poseStack, RenderType renderType,
+                                           int lightCoords, int overlayCoords, int tintedColor,
+                                           ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
+        delegate.submitCrumblingOverlay(model, renderState, poseStack, renderType, lightCoords, overlayCoords, tintedColor, crumblingOverlay);
     }
 
     @Override
@@ -83,8 +94,8 @@ public class DelegateNodeCollector implements SubmitNodeCollector {
     }
 
     @Override
-    public void submitBreakingBlockModel(PoseStack poseStack, List<BlockStateModelPart> parts, int progress) {
-        delegate.submitBreakingBlockModel(poseStack, parts, progress);
+    public void submitBreakingBlockModel(PoseStack poseStack, List<BlockStateModelPart> parts, int progress, boolean isBlockTranslucent) {
+        delegate.submitBreakingBlockModel(poseStack, parts, progress, isBlockTranslucent);
     }
 
     @Override
@@ -93,7 +104,7 @@ public class DelegateNodeCollector implements SubmitNodeCollector {
     }
 
     @Override
-    public void submitItem(PoseStack poseStack, ItemDisplayContext itemDisplayContext, int lightCoords, int overlayCoords, int outlineColor, int[] tintLayers, List<BakedQuad> quads, ItemStackRenderState.FoilType foilType) {
+    public void submitItem(PoseStack poseStack, ItemDisplayContext itemDisplayContext, int lightCoords, int overlayCoords, int outlineColor, int[] tintLayers, ItemQuads quads, ItemStackRenderState.FoilType foilType) {
         delegate.submitItem(poseStack, itemDisplayContext, lightCoords, overlayCoords, outlineColor, tintLayers, quads, foilType);
     }
 

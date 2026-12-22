@@ -19,7 +19,7 @@ public class BasicGhostIngredientHandler<T extends BaseScreen<?>> implements IGh
         return EntryStream.of(gui.getMenu().slots)
             .filterValues(slot -> slot instanceof SlotInventoryFilter && slot.isActive())
             .<Target<I>>mapKeyValue((index, slot) -> {
-                Rect2i bounds = new Rect2i(gui.getGuiLeft() + slot.x, gui.getGuiTop() + slot.y, 16, 16);
+                Rect2i bounds = new Rect2i(gui.getLeftPos() + slot.x, gui.getTopPos() + slot.y, 16, 16);
                 return new SlotTarget<>(index, slot, bounds);
             })
             .toList();

@@ -2,13 +2,13 @@ package dev.su5ed.mffs.util.loot;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.predicates.ContextAwarePredicate;
-import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 
@@ -28,9 +28,9 @@ public class DamageSourceTrigger extends SimpleCriterionTrigger<DamageSourceTrig
         trigger(player, instance -> (!instance.killed || player.isDeadOrDying()) && instance.damageType.equals(damageType));
     }
 
-    public record TriggerInstance(Optional<ContextAwarePredicate> player, ResourceKey<DamageType> damageType, boolean killed) implements SimpleInstance {
+    public record TriggerInstance(Optional<Holder<LootItemCondition>> player, ResourceKey<DamageType> damageType, boolean killed) implements SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(TriggerInstance::player),
+            LootItemCondition.CODEC.optionalFieldOf("player").forGetter(TriggerInstance::player),
             ResourceKey.codec(Registries.DAMAGE_TYPE).fieldOf("damageType").forGetter(TriggerInstance::damageType),
             Codec.BOOL.fieldOf("killed").forGetter(TriggerInstance::killed)
         ).apply(instance, TriggerInstance::new));

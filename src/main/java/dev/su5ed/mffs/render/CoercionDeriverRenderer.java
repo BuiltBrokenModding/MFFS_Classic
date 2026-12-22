@@ -52,9 +52,9 @@ public class CoercionDeriverRenderer implements BlockEntityRenderer<FortronBlock
 
         poseStack.pushPose();
         poseStack.translate(0.5, 1.96, 0.5);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180f));
+        poseStack.rotateDegrees(Axis.ZP, 180f);
         poseStack.scale(1.3f, 1.3f, 1.3f);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.animation));
+        poseStack.rotateDegrees(Axis.YP, renderState.animation);
 
         nodeCollector.submitModelPart(this.top, poseStack, RenderTypes.entityTranslucent(texture), renderState.lightCoords, OverlayTexture.NO_OVERLAY, null);
 
