@@ -29,7 +29,6 @@ public abstract class ModRenderType {
         MFFSMod.location("holo_triangle").toString(),
         RenderSetup.nonOitBuilder(ModRenderPipeline.HOLO_TRIANGLE)
             .affectsCrumbling()
-            .sortOnUpload()
             .createRenderSetup()
     );
 
@@ -38,7 +37,6 @@ public abstract class ModRenderType {
             RenderSetup.nonOitBuilder(ModRenderPipeline.HOLO_TEXTURED_TRIANGLE)
                 .withTexture("Sampler0", location)
                 .affectsCrumbling()
-                .sortOnUpload()
                 .createRenderSetup()
         )
     );
@@ -76,7 +74,6 @@ public abstract class ModRenderType {
         MFFSMod.location("block_outline").toString(),
         RenderSetup.nonOitBuilder(ModRenderPipeline.BLOCK_OUTLINE)
             .affectsCrumbling()
-            .sortOnUpload()
             .setLayeringTransform(VIEW_OFFSET_Z_LAYERING)
             .createRenderSetup()
     );

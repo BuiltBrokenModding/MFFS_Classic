@@ -6,6 +6,8 @@ import dev.su5ed.mffs.util.inventory.ColoredSlot;
 import dev.su5ed.mffs.util.inventory.SlotActive;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -19,6 +21,7 @@ import one.util.streamex.StreamEx;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public abstract class BaseScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
     private final Identifier background;
@@ -50,6 +53,24 @@ public abstract class BaseScreen<T extends AbstractContainerMenu> extends Abstra
             });
         }
         setSlotWidgets(widgets);
+    }
+
+    @Override
+    public Optional<GuiEventListener> getChildAt(double x, double y) {
+        List<? extends GuiEventListener> children = this.children();
+        for (int i = children.size() - 1; i >= 0; i--) {
+            GuiEventListener child = children.get(i);
+            if (child instanceof SlotGroup group) {
+                for (SlotWidget slot : group.children()) {
+                    if (slot.isMouseOver(x, y)) {
+                        return Optional.of(group);
+                    }
+                }
+            } else if (child.isMouseOver(x, y)) {
+                return Optional.of(child);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override

@@ -18,8 +18,6 @@ body:
       description: What version of Minecraft are you running? Please note that only the versions listed below are supported. If you're running an outdated version, update to receive support.
       options:
         - "26.4.x"
-        - "26.3.x"
-        - "26.2.x"
         - "26.1.x"
         - "1.21.1"
       default: 0
